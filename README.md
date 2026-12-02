@@ -35,3 +35,7 @@ iscc installer/setup.iss
 For full usage and configuration documentation, see the
 [upstream blur README](https://github.com/f0e/blur#readme) — unclear behaves
 identically.
+
+> **⚠️ อย่าใช้ปุ่ม update ในแอป** — โค้ด update-check ยังชี้ไป release ของ
+> [blur ต้นฉบับ](https://github.com/f0e/blur) (จำกัด scope การ rebrand ไว้) —
+> กดแล้วมันจะติดตั้ง blur ของ f0e มาทับแยกอีกตัว ไม่ใช่อัปเดต unclear

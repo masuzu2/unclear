@@ -15,3 +15,6 @@
   (BestSource, MVTools, Akarin, Adjust)
 - ผลงานแก้ไข (branding) ใน fork นี้เผยแพร่ภายใต้ GPL-3.0 เช่นกัน
   upstream original: https://github.com/f0e/blur
+- หมายเหตุ: update-check ภายในแอปคงโค้ด upstream ไว้ (แก้เฉพาะ branding ตาม
+  ขอบเขตที่ตั้งไว้) จึงยังชี้ไปที่ release ของ blur ต้นฉบับ — ผู้ใช้ unclear
+  ไม่ควรใช้ปุ่ม update ในแอป
