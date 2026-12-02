@@ -215,7 +215,7 @@ void main::home_screen(ui::Container& container, float delta_time) {
 			title_pos.y = 10 + fonts::header_font.height();
 
 		ui::add_text_fixed(
-			"blur title text", container, title_pos, "blur", gfx::Color::white(), fonts::header_font, FONT_CENTERED_X
+			"unclear title text", container, title_pos, "unclear", gfx::Color::white(), fonts::header_font, FONT_CENTERED_X
 		);
 
 		if (!initialisation_res) {
