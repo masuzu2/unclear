@@ -256,3 +256,9 @@ cython_debug/
 
 # Keep .gitkeep files
 !.gitkeep
+
+# build artifacts (local)
+vcpkg_installed/
+DartConfiguration.tcl
+blur-tests[1]_include.cmake
+blur-tests[1]_tests.cmake
