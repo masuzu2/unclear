@@ -44,7 +44,10 @@ void tasks::run(const std::vector<std::string>& arguments) {
 		gui::renderer::on_render_finished(render, result);
 	});
 
-	auto update_res = Blur::check_updates();
+	// unclear fork: the upstream update flow downloads and runs f0e's blur
+	// installer (which would install the ORIGINAL blur alongside). Keep the
+	// plumbing below intact but never run the check.
+	auto update_res = decltype(Blur::check_updates()){}; // default = "no update info"
 	if (update_res && !update_res->is_latest) {
 		static const auto update_notification_duration = std::chrono::duration<float>(15.f);
 
