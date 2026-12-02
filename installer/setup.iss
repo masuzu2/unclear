@@ -2,15 +2,16 @@
 ; SEE THE DOCUMENTATION FOR DETAILS ON CREATING INNO SETUP SCRIPT FILES!
 #include "environment.iss"
 
-#define MyAppName "blur"
+#define MyAppName "unclear"
 #define MyAppVersion "2.0"
-#define MyAppPublisher "tekno"
-#define MyAppURL "https://f0e.github.io/blur"
+#define MyAppPublisher "masuzu2"
+#define MyAppURL "https://github.com/masuzu2/unclear"
 
 [Setup]
 ; NOTE: The value of AppId uniquely identifies this application. Do not use the same AppId value in installers for other applications.
 ; (To generate a new GUID, click Tools | Generate GUID inside the IDE.)
-AppId={{D283CF94-CD1F-432D-B4BE-0516562C258B}
+; Fork of blur (https://github.com/f0e/blur, GPL-3.0) — AppId intentionally different from upstream
+AppId={{E27DC375-8667-4117-91EF-A10D75E9D3C1}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 ;AppVerName={#MyAppName} {#MyAppVersion}
@@ -24,13 +25,13 @@ DisableProgramGroupPage=yes
 ;PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
 OutputDir=.\output
-OutputBaseFilename=blur-installer
-SetupIconFile=.\resources\blur.ico
+OutputBaseFilename=unclear-installer
+SetupIconFile=.\resources\unclear.ico
 Compression=lzma
 SolidCompression=yes
 WizardStyle=modern
-WizardSmallImageFile=.\resources\greyblur.bmp
-WizardImageFile=.\resources\greyblur.bmp
+WizardSmallImageFile=.\resources\grey.bmp
+WizardImageFile=.\resources\grey.bmp
 UsePreviousAppDir=yes
 ChangesEnvironment=true
 
@@ -42,20 +43,20 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Name: envPath; Description: "Add to PATH"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: ".\resources\blur-gui.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: ".\resources\blur-cli.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: ".\resources\unclear-gui.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: ".\resources\unclear-cli.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: ".\dependencies\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: ".\redist\VC_redist.x64.exe"; DestDir: {tmp}; Flags: deleteafterinstall
 
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files
 
 [Icons]
-Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\blur-gui.exe"
-Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\blur-gui.exe"; Tasks: desktopicon
+Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\unclear-gui.exe"
+Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\unclear-gui.exe"; Tasks: desktopicon
 
 [Run]
 Filename: "{tmp}\VC_redist.x64.exe"; Parameters: "/install /passive /norestart"; StatusMsg: "Installing VC++ Redistributables..."; Check: not IsUpdateMode
-Filename: "{app}\blur-gui.exe"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\unclear-gui.exe"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
 
 [Code]
 var
