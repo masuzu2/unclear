@@ -59,7 +59,7 @@ tl::expected<void, std::string> sdl::initialise() {
 
 	// create sdl window
 	window =
-		SDL_CreateWindow("Blur", 591, 381, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY);
+		SDL_CreateWindow("unclear", 591, 381, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY);
 
 	if (!window)
 		return tl::unexpected("Failed to create SDL window");

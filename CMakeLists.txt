@@ -124,6 +124,9 @@ endif()
 
 # cli
 add_executable(blur-cli ${CLI_SOURCES} ${RESOURCES})
+if(WIN32)
+  set_target_properties(blur-cli PROPERTIES OUTPUT_NAME "unclear-cli")
+endif()
 target_link_libraries(blur-cli PRIVATE blur-common CLI11::CLI11)
 target_precompile_headers(blur-cli PRIVATE src/cli/cli_pch.h)
 setup_target(blur-cli)
@@ -134,7 +137,7 @@ add_executable(blur WIN32 ${GUI_SOURCES} ${IMGUI_SOURCES} ${RESOURCES})
 # name the executable blur-gui on windows to stop nvidia from detecting it as a
 # game (blur 2010)
 if(WIN32)
-  set_target_properties(blur PROPERTIES OUTPUT_NAME "blur-gui")
+  set_target_properties(blur PROPERTIES OUTPUT_NAME "unclear-gui")
 endif()
 
 # imgui
